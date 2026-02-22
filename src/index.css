@@ -1,0 +1,39 @@
+:root {
+  --color-primary: #1c1c1e;
+  --color-secondary: #1f3a8a;
+
+  --color-background: #fdfdfd;
+  --color-text: #333333;
+
+  --font-family: "Inter", "sans-serif";
+}
+
+a {
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-weight: 500;
+  text-decoration: inherit;
+}
+
+body {
+  margin: 2rem;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: var(--font-family);
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  cursor: pointer;
+}
