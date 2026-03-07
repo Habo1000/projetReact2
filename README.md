@@ -17,14 +17,23 @@ Vite
 CSS (responsive mobile-first)
 
 Installation
+
 git clone https://github.com/Habo1000/projetReact2
+
 cd projetReact2
+
 npm install
+
 npm run dev
+
 Déploiement
+
 npm run build
+
 npm run deploy
+
 Le site est accessible sur https://habo1000.github.io/projetReact2
+
 
 Auteur
 Haroune Boudelal
