@@ -31,7 +31,7 @@ nav {
   max-width: 1500px;
   @media (max-width: 767px) {
     flex-direction: column;
-    max-width: 360px;
+    width: 100%;
   }
   gap: 2rem;
   margin-block-end: 3rem;
@@ -77,7 +77,7 @@ nav {
 
 .filter {
   display: flex;
-  @media (max-width: 474px) {
+  @media (max-width: 767px) {
     flex-direction: column;
   }
   justify-content: space-evenly;
