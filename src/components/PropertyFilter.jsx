@@ -1,19 +1,17 @@
-import { useState } from "react";
-
 import { Input } from "./Input";
 import { Select } from "./Select";
-function PropertyFilter({ onFilterChange, filters, setFilters }) {
+function PropertyFilter({ onFilterChange, filters }) {
   // const [search, setSearch] = useState("");
   // const [type, setType] = useState("");
   // const [budget, setBudget] = useState("");
 
-  const handleFilters = (cible, val) => {
-    setFilters((prevState) => {
-      const newState = { ...prevState, [cible]: val };
-      return newState;
-    });
-    onFilterChange(newState);
-  };
+  // const handleFilters = (cible, val) => {
+  //   setFilters((prevState) => {
+  //     const newState = { ...prevState, [cible]: val };
+  //     return newState;
+  //   });
+  //   onFilterChange(newState);
+  // };
 
   // @TODO :refactoriser et créer un composant générique select et input
   return (
@@ -23,30 +21,36 @@ function PropertyFilter({ onFilterChange, filters, setFilters }) {
       <Input
         placeholder="Rechercher"
         value={filters.search}
-        name="search"
-        onFilters={handleFilters}
+        name="filterSearch"
+        onFilters={onFilterChange}
       />
 
       <Select
         value={filters.type}
-        name="type"
-        onFilters={handleFilters}
+        name="filterType"
+        onFilters={onFilterChange}
         placeholder="Type de bien"
         options={[
-          { valueOption: "appartement", textOption: "Appartement" },
-          { valueOption: "luxe", textOption: "Appartement de luxe" },
-          { valueOption: "maison", textOption: "Maison" },
-          { valueOption: "studio", textOption: "Studio" },
-          { valueOption: "loft", textOption: "Loft" },
-          { valueOption: "villa", textOption: "Villa" },
-          { valueOption: "campagne", textOption: "Maison de campagne" },
+          { valueOption: "Appartement", textOption: "Appartement" },
+          {
+            valueOption: "Appartement de luxe",
+            textOption: "Appartement de luxe",
+          },
+          { valueOption: "Maison", textOption: "Maison" },
+          { valueOption: "Studio", textOption: "Studio" },
+          { valueOption: "Loft", textOption: "Loft" },
+          { valueOption: "Villa", textOption: "Villa" },
+          {
+            valueOption: "Maison de campagne",
+            textOption: "Maison de campagne",
+          },
         ]}
       />
 
       <Select
         value={filters.budget}
-        name="budget"
-        onFilters={handleFilters}
+        name="filterBudget"
+        onFilters={onFilterChange}
         placeholder="Budget max"
         options={[
           { valueOption: "20000", textOption: "20 000" },

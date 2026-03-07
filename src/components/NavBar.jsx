@@ -13,13 +13,13 @@ function NavBar() {
       </div>
       <ul>
         <li>
-          <a href="/">Nos biens</a>
+          <Link to="/">Nos biens</Link>
         </li>
         <li>
-          <a href="/add">Ajouer un bien</a>
+          <Link to="/add">Ajouter un bien</Link>
         </li>
         <li>
-          <a href="">Favoris</a>
+          <Link to="/fav">Favoris</Link>
         </li>
       </ul>
     </nav>

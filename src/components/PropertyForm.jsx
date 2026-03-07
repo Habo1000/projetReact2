@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function PropertyForm({ onAddProperty }) {
   const [title, setTitle] = useState("");
@@ -10,9 +11,12 @@ function PropertyForm({ onAddProperty }) {
   const [image, setImage] = useState("");
   const [zipcode, setZipcode] = useState("");
   const [description, setDescription] = useState("");
+  const navigate = useNavigate();
 
   function handleSubmit(e) {
     e.preventDefault();
+    console.log("oui");
+
     if (!title.trim() || !price || !city.trim()) return;
     const newProperty = {
       id: Date.now(),
@@ -38,15 +42,15 @@ function PropertyForm({ onAddProperty }) {
     setZipcode("");
     setDescription("");
     setImage("");
+    navigate("/");
   }
   return (
     <form id="form" className="property-form" onSubmit={handleSubmit}>
       <h2>Ajouter un bien immobilier</h2>
-      {/* <input
+      <input
         value={title}
         onChange={(e) => setTitle(e.target.value)}
         placeholder="Titre du bien"
-        required
       />
       <select
         value={type}
@@ -54,7 +58,7 @@ function PropertyForm({ onAddProperty }) {
           setType(e.target.value);
         }}
       >
-        <option>Type de bien</option>
+        <option value="">Type de bien</option>
         <option>Appartement</option>
         <option>Appartement de luxe</option>
         <option>Maison</option>
@@ -70,55 +74,41 @@ function PropertyForm({ onAddProperty }) {
           setPrice(e.target.value);
         }}
         placeholder="Prix"
-        required
       />
       <input
         type="number"
         value={surface}
-        onChange={(e) => {
-          setSurface(e.target.value);
-        }}
+        onChange={(e) => setSurface(e.target.value)}
         placeholder="Surface au m²"
       />
       <input
         type="number"
         value={rooms}
-        onChange={(e) => {
-          setRooms(e.target.value);
-        }}
+        onChange={(e) => setRooms(e.target.value)}
         placeholder="Nombre de pièces"
       />
       <input
         value={city}
-        onChange={(e) => {
-          setCity(e.target.value);
-        }}
+        onChange={(e) => setCity(e.target.value)}
         placeholder="Ville"
-        required
       />
       <input
         type="number"
         value={zipcode}
-        onChange={(e) => {
-          setZipcode(e.target.value);
-        }}
+        onChange={(e) => setZipcode(e.target.value)}
         placeholder="Code postal"
       />
       <input
         value={description}
-        onChange={(e) => {
-          setDescription(e.target.value);
-        }}
+        onChange={(e) => setDescription(e.target.value)}
         placeholder="Description du bien"
       />
       <input
         type="url"
         value={image}
-        onChange={(e) => {
-          setImage(e.target.value);
-        }}
+        onChange={(e) => setImage(e.target.value)}
         placeholder="URL de l'image"
-      /> */}
+      />
       <button type="submit">Ajouter le bien</button>
     </form>
   );

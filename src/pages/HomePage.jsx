@@ -2,8 +2,7 @@ import { PropertyList } from "../components/PropertyList";
 import { PropertyFilter } from "../components/PropertyFilter";
 import { useMemo, useState } from "react";
 
-export function HomePage({ properties }) {
-  const [favoriteList, setFavoriteList] = useState([]);
+export function HomePage({ properties, onToggleFavorite, favoriteList }) {
   const [filters, setFilters] = useState({
     filterSearch: "",
     filterType: "",
@@ -15,7 +14,6 @@ export function HomePage({ properties }) {
       const newState = { ...prevState, [cible]: val };
       return newState;
     });
-    
   };
 
   const filteredList = useMemo(() => {
@@ -28,7 +26,7 @@ export function HomePage({ properties }) {
     if (!search && !type && !budget) {
       return properties;
     }
-      
+
     return properties.filter((property) => {
       const matchSearch =
         search === "" || property.title.toLowerCase().includes(search);
@@ -36,15 +34,7 @@ export function HomePage({ properties }) {
       const matchBudget = budget === "" || property.price <= Number(budget);
       return matchSearch && matchType && matchBudget;
     });
-
   }, [filters, properties]);
-
-  function handleToggleFavorite(id) {
-    const newTab = favoriteList.includes(id)
-      ? favoriteList.filter((fav) => fav !== id)
-      : [...favoriteList, id];
-    return setFavoriteList(newTab);
-  }
 
   // phase render
 
@@ -54,11 +44,11 @@ export function HomePage({ properties }) {
 
   return (
     <>
-      <PropertyFilter onFilterChange={handleFilterChange,filters,setFilters} />
+      <PropertyFilter onFilterChange={handleFilterChange} filters={filters} />
       <PropertyList
         // soit j'envoie toutes les props (au démarage), soit j'envoie des propriétés filtrées
         properties={filteredList}
-        onToggleFavorite={handleToggleFavorite}
+        onToggleFavorite={onToggleFavorite}
         favoriteList={favoriteList}
       />
     </>
